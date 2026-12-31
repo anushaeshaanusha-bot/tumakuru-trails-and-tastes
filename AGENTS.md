@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Pages and components read and change tourism data only through `useTourism()` in `src/lib/tourism/store.tsx`; only the store imports the seed listings, reviews and enquiries. Why: the store is the single seam to swap for a database later.
+- Visibility and labelling rules (public, verified/sample, nearby) live as pure functions in `src/lib/tourism/logic.ts` with tests in `src/test/`. Why: the same rules must hold once a backend enforces them.

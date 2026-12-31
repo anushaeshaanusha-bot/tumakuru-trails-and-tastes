@@ -10,33 +10,180 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as CommunityRouteImport } from './routes/community'
+import { Route as FoodRouteImport } from './routes/food'
+import { Route as GuidesRouteImport } from './routes/guides'
+import { Route as MapRouteImport } from './routes/map'
+import { Route as ProviderRouteImport } from './routes/provider'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as StaysRouteImport } from './routes/stays'
+import { Route as AttractionsIndexRouteImport } from './routes/attractions.index'
+import { Route as AttractionsIdRouteImport } from './routes/attractions.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunityRoute = CommunityRouteImport.update({
+  id: '/community',
+  path: '/community',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FoodRoute = FoodRouteImport.update({
+  id: '/food',
+  path: '/food',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesRoute = GuidesRouteImport.update({
+  id: '/guides',
+  path: '/guides',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProviderRoute = ProviderRouteImport.update({
+  id: '/provider',
+  path: '/provider',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaysRoute = StaysRouteImport.update({
+  id: '/stays',
+  path: '/stays',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AttractionsIndexRoute = AttractionsIndexRouteImport.update({
+  id: '/attractions/',
+  path: '/attractions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AttractionsIdRoute = AttractionsIdRouteImport.update({
+  id: '/attractions/$id',
+  path: '/attractions/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/community': typeof CommunityRoute
+  '/food': typeof FoodRoute
+  '/guides': typeof GuidesRoute
+  '/map': typeof MapRoute
+  '/provider': typeof ProviderRoute
+  '/register': typeof RegisterRoute
+  '/search': typeof SearchRoute
+  '/stays': typeof StaysRoute
+  '/attractions/$id': typeof AttractionsIdRoute
+  '/attractions/': typeof AttractionsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/community': typeof CommunityRoute
+  '/food': typeof FoodRoute
+  '/guides': typeof GuidesRoute
+  '/map': typeof MapRoute
+  '/provider': typeof ProviderRoute
+  '/register': typeof RegisterRoute
+  '/search': typeof SearchRoute
+  '/stays': typeof StaysRoute
+  '/attractions/$id': typeof AttractionsIdRoute
+  '/attractions': typeof AttractionsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/community': typeof CommunityRoute
+  '/food': typeof FoodRoute
+  '/guides': typeof GuidesRoute
+  '/map': typeof MapRoute
+  '/provider': typeof ProviderRoute
+  '/register': typeof RegisterRoute
+  '/search': typeof SearchRoute
+  '/stays': typeof StaysRoute
+  '/attractions/$id': typeof AttractionsIdRoute
+  '/attractions/': typeof AttractionsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/community'
+    | '/food'
+    | '/guides'
+    | '/map'
+    | '/provider'
+    | '/register'
+    | '/search'
+    | '/stays'
+    | '/attractions/$id'
+    | '/attractions/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/community'
+    | '/food'
+    | '/guides'
+    | '/map'
+    | '/provider'
+    | '/register'
+    | '/search'
+    | '/stays'
+    | '/attractions/$id'
+    | '/attractions'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/community'
+    | '/food'
+    | '/guides'
+    | '/map'
+    | '/provider'
+    | '/register'
+    | '/search'
+    | '/stays'
+    | '/attractions/$id'
+    | '/attractions/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  CommunityRoute: typeof CommunityRoute
+  FoodRoute: typeof FoodRoute
+  GuidesRoute: typeof GuidesRoute
+  MapRoute: typeof MapRoute
+  ProviderRoute: typeof ProviderRoute
+  RegisterRoute: typeof RegisterRoute
+  SearchRoute: typeof SearchRoute
+  StaysRoute: typeof StaysRoute
+  AttractionsIdRoute: typeof AttractionsIdRoute
+  AttractionsIndexRoute: typeof AttractionsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +195,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community': {
+      id: '/community'
+      path: '/community'
+      fullPath: '/community'
+      preLoaderRoute: typeof CommunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/food': {
+      id: '/food'
+      path: '/food'
+      fullPath: '/food'
+      preLoaderRoute: typeof FoodRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides': {
+      id: '/guides'
+      path: '/guides'
+      fullPath: '/guides'
+      preLoaderRoute: typeof GuidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/provider': {
+      id: '/provider'
+      path: '/provider'
+      fullPath: '/provider'
+      preLoaderRoute: typeof ProviderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stays': {
+      id: '/stays'
+      path: '/stays'
+      fullPath: '/stays'
+      preLoaderRoute: typeof StaysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/attractions/': {
+      id: '/attractions/'
+      path: '/attractions'
+      fullPath: '/attractions/'
+      preLoaderRoute: typeof AttractionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/attractions/$id': {
+      id: '/attractions/$id'
+      path: '/attractions/$id'
+      fullPath: '/attractions/$id'
+      preLoaderRoute: typeof AttractionsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  CommunityRoute: CommunityRoute,
+  FoodRoute: FoodRoute,
+  GuidesRoute: GuidesRoute,
+  MapRoute: MapRoute,
+  ProviderRoute: ProviderRoute,
+  RegisterRoute: RegisterRoute,
+  SearchRoute: SearchRoute,
+  StaysRoute: StaysRoute,
+  AttractionsIdRoute: AttractionsIdRoute,
+  AttractionsIndexRoute: AttractionsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
